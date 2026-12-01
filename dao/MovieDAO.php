@@ -114,11 +114,9 @@ class MovieDAO implements MovieDAOInterface
             $movieData = $stmt->fetch();
 
             return $this->buildMovie($movieData);
-
         } else {
             return false;
         }
-   
     }
     public function findByTitle($title) {}
     public function create($movie)
@@ -137,8 +135,25 @@ class MovieDAO implements MovieDAOInterface
 
         $this->message->setMessage("Filme adicionado com sucesso!", "success", "index.php");
     }
-    public function update($movie) {}
-    public function destroy($id) {
+    public function update($movie) {
+
+        $stmt = $this->conn->prepare("UPDATE movies SET title = :title, description = :description, image = :image, trailer = :trailer, category = :category, length = :length WHERE id = :id");
+
+        $stmt->bindParam(":title", $movie->title);
+        $stmt->bindParam(":description", $movie->description);
+        $stmt->bindParam(":image", $movie->image);
+        $stmt->bindParam(":category", $movie->category);
+        $stmt->bindParam(":trailer", $movie->trailer);
+        $stmt->bindParam(":length", $movie->length);
+        $stmt->bindParam(":id", $movie->id);
+
+        $stmt->execute();
+
+         $this->message->setMessage("Filme atualizado com sucesso", "success", "dashboard.php");
+
+    }
+    public function destroy($id)
+    {
 
         $stmt = $this->conn->prepare("DELETE FROM movies WHERE id = :id");
 
@@ -147,6 +162,5 @@ class MovieDAO implements MovieDAOInterface
         $stmt->execute();
 
         $this->message->setMessage("Filme deletado com sucesso", "success", "dashboard.php");
-
     }
 }
