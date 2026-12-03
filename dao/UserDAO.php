@@ -52,7 +52,8 @@ class UserDAO implements UserDAOInterface
             $this->setTokenToSession($user->token, $authUser);
         }
     }
-    public function update(User $user, $redirect = true) {
+    public function update(User $user, $redirect = true)
+    {
 
         $stmt = $this->conn->prepare("UPDATE users SET 
                 name = :name,
@@ -74,13 +75,11 @@ class UserDAO implements UserDAOInterface
 
         $stmt->execute();
 
-        if($redirect) {
-        
+        if ($redirect) {
+
             //Redireciona para o perfil do usuario
             $this->message->setMessage("Dados atualizados com sucesso!", "success", "editprofile.php");
-
         }
-
     }
     public function verifyToken($protected = false)
     {
@@ -94,14 +93,14 @@ class UserDAO implements UserDAOInterface
 
             if ($user) {
                 return $user;
-            } else if($protected) {
+            } else if ($protected) {
                 // Redireciona e mostra mensagem de erro
                 $this->message->setMessage("Faça autenticação para acessar esta página!", "error", "index.php");
             }
-        } else if($protected) {
-                // Redireciona e mostra mensagem de erro
-                $this->message->setMessage("Faça autenticação para acessar esta página!", "error", "index.php");
-            }
+        } else if ($protected) {
+            // Redireciona e mostra mensagem de erro
+            $this->message->setMessage("Faça autenticação para acessar esta página!", "error", "index.php");
+        }
     }
     public function setTokenToSession($token, $redirect = true)
     {
@@ -115,34 +114,33 @@ class UserDAO implements UserDAOInterface
             $message->setMessage("Seja bem-vindo!", "success", "editprofile.php");
         }
     }
-    public function authenticateUser($email, $password) {
+    public function authenticateUser($email, $password)
+    {
 
         $user = $this->findByEmail($email);
 
-        if($user) {
+        if ($user) {
 
             // Checar se as senhas batem
-            if(password_verify($password, $user->password)) {
+            if (password_verify($password, $user->password)) {
 
-            // Gerar um token e inserir na sessao
-            $token = $user->generateToken();
+                // Gerar um token e inserir na sessao
+                $token = $user->generateToken();
 
-            $this->setTokenToSession($token, false);
+                $this->setTokenToSession($token, false);
 
-            // Atualizar token no usuario
-            $user->token = $token;
+                // Atualizar token no usuario
+                $user->token = $token;
 
-            $this->update($user, false);
+                $this->update($user, false);
 
-            return true;
-
+                return true;
             } else {
                 return false;
             }
         } else {
             return false;
         }
-
     }
     public function findByEmail($email)
     {
@@ -168,7 +166,30 @@ class UserDAO implements UserDAOInterface
             return false;
         }
     }
-    public function findById($id) {}
+    public function findById($id)
+    {
+
+        if ($id != "") {
+
+            $stmt = $this->conn->prepare("SELECT * FROM users WHERE id = :id");
+
+            $stmt->bindParam(":id", $id);
+
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                $data = $stmt->fetch();
+
+                $user = $this->bulidUser($data);
+
+                return $user;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
     public function findByToken($token)
     {
         if ($token != "") {
@@ -202,7 +223,8 @@ class UserDAO implements UserDAOInterface
         // Redirecionar e mostrar mensagem
         $this->message->setMessage("Fez o logout com suecesso!", "sucess", "index.php");
     }
-    public function changepassword(User $user) {
+    public function changepassword(User $user)
+    {
 
         $stmt = $this->conn->prepare("UPDATE users SET password = :password WHERE id = :id");
 
@@ -212,6 +234,5 @@ class UserDAO implements UserDAOInterface
         $stmt->execute();
 
         $this->message->setMessage("Senha atualizada com sucesso!", "success", "editprofile.php");
-
     }
 }

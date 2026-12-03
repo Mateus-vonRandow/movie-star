@@ -1,3 +1,13 @@
+<?php
+
+require_once("templates/header.php");
+require_once("models/User.php");
+require_once("globals.php");
+require_once("dao/UserDAO.php");
+require_once("dao/MovieDAO.php");
+
+?>
+
 <div class="col-md-12 review">
     <div class="row">
         <div class="col-md-1">

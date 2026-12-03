@@ -12,9 +12,8 @@ require_once("globals.php");
                 <div class="card-img-top" style="background-image: url('<?= $BASE_URL ?>img/movies/<?= $movie->image ?>');"></div>
                 <div class="card-body">
                     <p class="card-rating">
-                        <i class="fas fa-star">
-                            <span class="rating">9</span>
-                        </i>
+                        <i class="fas fa-star"></i>
+                        <span class="rating"><?= htmlspecialchars((string) $movie->rating, ENT_QUOTES, "UTF-8") ?></span>
                     </p>
                     <h5 class="card-title">
                         <a href="<?= $BASE_URL ?>movie.php?id=<?= $movie->id ?>"><?= $movie->title ?></a>

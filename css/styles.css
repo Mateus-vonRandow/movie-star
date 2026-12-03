@@ -838,6 +838,7 @@ body {
     margin-left: 5px;
     color: #f2f2f2;
     font-weight: 700;
+    font-family: inherit;
 }
 
 .movie-card .card-title {
