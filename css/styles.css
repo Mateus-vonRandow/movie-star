@@ -436,6 +436,145 @@ body {
     }
 }
 
+.public-profile-page {
+    width: 100%;
+    background:
+        radial-gradient(ellipse at 50% 0, rgb(255 204 0 / 7%), transparent 48%),
+        #121212;
+}
+
+.public-profile-card {
+    margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.public-profile-header {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 5vw, 56px);
+}
+
+#profile-image-container.public-profile-avatar {
+    flex: 0 0 auto;
+    width: min(28vw, 180px);
+    margin: 0;
+    border: 3px solid #665719;
+}
+
+.public-profile-details {
+    min-width: 0;
+}
+
+.public-profile-eyebrow {
+    margin-bottom: 8px;
+    color: #ffcc00;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.public-profile-details .profile-title {
+    margin-bottom: 24px;
+    color: #f5c518;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+}
+
+.public-profile-section-title {
+    margin-bottom: 10px;
+    color: #f5f5f5;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.public-profile-bio {
+    margin: 0;
+    color: #c4c4c4;
+    line-height: 1.75;
+    white-space: pre-line;
+}
+
+.public-profile-bio-empty {
+    color: #999;
+    font-style: italic;
+}
+
+.public-profile-movies-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #333;
+}
+
+.public-profile-movies-heading .public-profile-eyebrow {
+    margin-bottom: 5px;
+}
+
+.public-profile-movies-heading .public-profile-section-title {
+    margin: 0;
+    color: #ffcc00;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    letter-spacing: -0.03em;
+}
+
+.public-profile-movie-count {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border: 1px solid #494014;
+    border-radius: 999px;
+    background-color: #211e12;
+    color: #ffcc00;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.profile-movies-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 320px));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.profile-movies-container .movie-card {
+    width: 100%;
+}
+
+.public-profile-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 28px;
+    border: 1px dashed #444;
+    border-radius: 12px;
+    color: #aaa;
+    text-align: center;
+}
+
+@media (max-width: 767.98px) {
+    .public-profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #profile-image-container.public-profile-avatar {
+        width: min(100%, 160px);
+        margin: 0 auto;
+    }
+
+    .public-profile-movies-heading {
+        align-items: flex-start;
+    }
+
+    .profile-movies-container {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 18px;
+    }
+}
+
 /* New movie */
 
 #main-container:has(.movie-form-container) {

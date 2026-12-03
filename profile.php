@@ -48,29 +48,46 @@ $userMovies = $movieDao->getMoviesByUserId($id);
 
 ?>
 
-<div id="main-container" class="container-fluid">
-    <div class="col-md-8 offset-md-2">
-        <div class="row profile-container">
-            <div class="col-md-12">
-                <h1 class="page-title"><?= $fullName ?></h1>
-                <div id="profile-image-container" style="background-image: url('<?= $BASE_URL ?>/img/users/<?= $profileImage ?>');"></div>
-                <h3 class="about-title">Sobre:</h3>
-                <?php if(!empty($userData->bio)) : ?>
-                    <p class="profile-description"><?= $userData->bio; ?></p>
-                <?php else: ?>
-                    <p class="profile-description">O usuário não adicionou uma biografia.</p>
-                <?php endif; ?>
+<div id="main-container" class="container-fluid profile-page public-profile-page">
+    <div class="profile-content">
+        <section class="profile-card public-profile-card">
+            <div class="public-profile-header">
+                <div id="profile-image-container" class="public-profile-avatar">
+                    <img
+                        src="<?= $BASE_URL ?>img/users/<?= htmlspecialchars($profileImage, ENT_QUOTES, 'UTF-8') ?>"
+                        alt="Foto de perfil de <?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?>"
+                        class="profile-avatar">
+                </div>
+                <div class="public-profile-details">
+                    <p class="public-profile-eyebrow">Perfil de usuário</p>
+                    <h1 class="profile-title"><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></h1>
+                    <h2 class="public-profile-section-title">Sobre:</h2>
+                    <?php if (!empty($userData->bio)) : ?>
+                        <p class="public-profile-bio"><?= htmlspecialchars($userData->bio, ENT_QUOTES, 'UTF-8') ?></p>
+                    <?php else: ?>
+                        <p class="public-profile-bio public-profile-bio-empty">O usuário ainda não adicionou uma biografia.</p>
+                    <?php endif; ?>
+                </div>
             </div>
-            <div class="col-md-12 added-movies-container">
-                <h3>Filmes que enviou:</h3>
-                <?php foreach($userMovies as $movie): ?>
+        </section>
+
+        <section class="public-profile-movies">
+            <div class="public-profile-movies-heading">
+                <div>
+                    <p class="public-profile-eyebrow">Contribuições</p>
+                    <h2 class="public-profile-section-title">Filmes enviados</h2>
+                </div>
+                <span class="public-profile-movie-count"><?= count($userMovies) ?> <?= count($userMovies) === 1 ? "filme" : "filmes" ?></span>
+            </div>
+            <div class="profile-movies-container">
+                <?php foreach ($userMovies as $movie): ?>
                     <?php require("templates/movie_card.php"); ?>
                 <?php endforeach; ?>
-                <?php if(count($userMovies) === 0): ?>
-                    <p class="empty-list">O usuário ainda não enviou nenhum filme.</p>
+                <?php if (count($userMovies) === 0): ?>
+                    <p class="public-profile-empty">O usuário ainda não enviou nenhum filme.</p>
                 <?php endif; ?>
             </div>
-        </div>
+        </section>
     </div>
 </div>
 
