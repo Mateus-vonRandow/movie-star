@@ -8,6 +8,8 @@ class Review
     public $review;
     public $users_id;
     public $movies_id;
+    public $name;
+    public $image;
 
 }
 
