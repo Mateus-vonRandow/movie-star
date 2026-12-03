@@ -95,7 +95,6 @@ if ($type === "update") {
     } else {
         $message->setMessage("As senhas não são iguais!", "error", "editprofile.php");
     }
-
 } else {
     $message->setMessage("Informações inválidas", "error", "index.php");
 }

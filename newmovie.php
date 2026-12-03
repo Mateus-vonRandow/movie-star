@@ -20,15 +20,15 @@ $userData = $userDao->verifyToken(true);
                 <label for="title">Título:</label>
                 <input type="text" class="form-control" id="title" name="title" placeholder="Digite o nome do seu filme">
             </div>
-             <div class="form-group">
+            <div class="form-group">
                 <label for="image">Imagem:</label>
                 <input type="file" class="form-control-file" name="image" id="image">
             </div>
-             <div class="form-group">
+            <div class="form-group">
                 <label for="length">Duração:</label>
                 <input type="text" class="form-control" id="length" name="length" placeholder="Digite a duração do filme">
             </div>
-             <div class="form-group">
+            <div class="form-group">
                 <label for="category">Categoria:</label>
                 <select name="category" id="category" class="form-control">
                     <option value="">Selecione</option>
@@ -40,11 +40,11 @@ $userData = $userDao->verifyToken(true);
                     <option value="Romance">Romance</option>
                 </select>
             </div>
-             <div class="form-group">
+            <div class="form-group">
                 <label for="trailer">Trailer:</label>
                 <input type="text" class="form-control" id="trailer" name="trailer" placeholder="Insira o link do trailer">
             </div>
-             <div class="form-group">
+            <div class="form-group">
                 <label for="description">Descrição:</label>
                 <textarea name="description" id="description" rows="5" class="form-control" placeholder="Descreva o filme"></textarea>
             </div>

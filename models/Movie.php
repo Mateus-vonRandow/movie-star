@@ -19,7 +19,8 @@ class Movie
     }
 }
 
-interface MovieDAOInterface {
+interface MovieDAOInterface
+{
 
     public function buildMovie($data);
     public function findAll();
@@ -31,5 +32,4 @@ interface MovieDAOInterface {
     public function create($movie);
     public function update($movie);
     public function destroy($id);
-
 }

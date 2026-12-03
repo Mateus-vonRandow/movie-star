@@ -64,7 +64,7 @@ $userData = $userDao->verifyToken(false);
                         <li class="nav-item">
                             <a href="<?= $BASE_URL ?>editprofile.php" class="nav-link bold"><?= htmlspecialchars($userData->name, ENT_QUOTES, 'UTF-8') ?></a>
                         </li>
-                         <li class="nav-item">
+                        <li class="nav-item">
                             <a href="<?= $BASE_URL ?>logout.php" class="nav-link bold">Sair</a>
                         </li>
                     <?php else: ?>

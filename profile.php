@@ -13,30 +13,24 @@ $movieDao = new MovieDAO($conn, $BASE_URL);
 // Receber id do usuario
 $id = filter_input(INPUT_GET, "id");
 
-if(empty($id)) {
+if (empty($id)) {
 
-    if(!empty($userData->id)) {
+    if (!empty($userData->id)) {
 
         $id = $userData->id;
-
     } else {
 
         $message->setMessage("Usuário não encontrado!", "error", "index.php");
-
     }
-    
-
-
 } else {
 
     $userData = $userDao->findById($id);
 
     //Se nao encontrar usuario
-    if(!$userData) {
+    if (!$userData) {
 
         $message->setMessage("Usuário não encontrado!", "error", "index.php");
     }
-
 }
 
 $fullName = $user->getFullName($userData);

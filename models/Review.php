@@ -10,15 +10,14 @@ class Review
     public $movies_id;
     public $name;
     public $image;
-
 }
 
-interface reviewDAOInterface {
+interface reviewDAOInterface
+{
 
     public function buildReview($data);
     public function create(Review $review);
     public function getMoviesReview($id);
     public function hasAlreadyReviewed($id, $userId);
     public function getRatings($id);
-
 }

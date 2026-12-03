@@ -171,7 +171,6 @@ if ($type === "create") {
     }
 
     $movieDao->update($movieData);
-
 } else {
     $message->setMessage("Informações inválidas!", "error", "index.php");
 }

@@ -21,24 +21,24 @@ $userData = $userDao->verifyToken(true);
 
 $type = filter_input(INPUT_POST, "type");
 
-if($type === "create") {
+if ($type === "create") {
 
     // Recebendo dados do post
     $rating = filter_input(INPUT_POST, "rating");
     $review = filter_input(INPUT_POST, "review");
     $movies_id = filter_input(INPUT_POST, "movies_id");
-    
+
     $reviewObject = new Review();
 
     $movieData = $movieDao->findById($movies_id);
 
-    if($movieData) {
+    if ($movieData) {
 
         // Verificar dados minimos
-        if(!empty($rating) && !empty($movies_id) && !empty($review)) {
+        if (!empty($rating) && !empty($movies_id) && !empty($review)) {
 
             if ($reviewDao->hasAlreadyReviewed($movies_id, $userData->id)) {
-                $message->setMessage("Você já avaliou este filme!", "error", "movie.php?id=".$movies_id);
+                $message->setMessage("Você já avaliou este filme!", "error", "movie.php?id=" . $movies_id);
             } else {
                 $reviewObject->rating = $rating;
                 $reviewObject->review = $review;
@@ -47,19 +47,15 @@ if($type === "create") {
 
                 $reviewDao->create($reviewObject);
             }
-
         } else {
-            
-            $message->setMessage("Você precisa adicionar uma nota e uma avaliação!", "error", "movie.php?id=".$movies_id);
-        }
 
+            $message->setMessage("Você precisa adicionar uma nota e uma avaliação!", "error", "movie.php?id=" . $movies_id);
+        }
     } else {
-        
+
         $message->setMessage("Informações inválidas!", "error", "index.php");
     }
-
 } else {
 
     $message->setMessage("Informações inválidas!", "error", "index.php");
-
 }

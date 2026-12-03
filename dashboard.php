@@ -33,24 +33,24 @@ $userMovies = $movieDao->getMoviesByUserId($userData->id);
                 <th scope="col" class="action-column">Ações</th>
             </thead>
             <tbody>
-                <?php foreach($userMovies as $movie): ?>
-                <tr>
-                    <td scope="row"><?= $movie->id ?></td>
-                    <td><a href="<?= $BASE_URL ?>movie.php?id=<?= $movie->id ?>" class="table-movie-title"><?= htmlspecialchars($movie->title, ENT_QUOTES, "UTF-8") ?></a></td>
-                    <td><i class="fas fa-star"></i><?= $movie->rating ?></td>
-                    <td class="actions-column">
-                        <a href="<?= $BASE_URL ?>editmovie.php?id=<?= $movie->id ?>" class="edit-btn">
-                            <i class="far fa-edit">Editar</i>
-                        </a>
-                        <form action="<?= $BASE_URL ?>movie_process.php" method="POST">
-                            <input type="hidden" name="type" value="delete">
-                            <input type="hidden" name="id" value="<?= $movie->id ?>">
-                            <button type="submit" class="delete-btn">
-                                <i class="fas fa-times">Deletar</i>
-                            </button>
-                        </form>
-                    </td>
-                </tr>
+                <?php foreach ($userMovies as $movie): ?>
+                    <tr>
+                        <td scope="row"><?= $movie->id ?></td>
+                        <td><a href="<?= $BASE_URL ?>movie.php?id=<?= $movie->id ?>" class="table-movie-title"><?= htmlspecialchars($movie->title, ENT_QUOTES, "UTF-8") ?></a></td>
+                        <td><i class="fas fa-star"></i><?= $movie->rating ?></td>
+                        <td class="actions-column">
+                            <a href="<?= $BASE_URL ?>editmovie.php?id=<?= $movie->id ?>" class="edit-btn">
+                                <i class="far fa-edit">Editar</i>
+                            </a>
+                            <form action="<?= $BASE_URL ?>movie_process.php" method="POST">
+                                <input type="hidden" name="type" value="delete">
+                                <input type="hidden" name="id" value="<?= $movie->id ?>">
+                                <button type="submit" class="delete-btn">
+                                    <i class="fas fa-times">Deletar</i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>

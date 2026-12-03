@@ -59,11 +59,11 @@ if (empty($movie->image)) {
                         <select name="category" id="category" class="form-control">
                             <option value="">Selecione</option>
                             <option value="Ação" <?= $movie->category === "Ação" ?  "selected" : "" ?>>Ação</option>
-                            <option value="Comédia"<?= $movie->category === "Comédia" ?  "selected" : "" ?>>Comédia</option>
-                            <option value="Ficção"<?= $movie->category === "Ficção" ?  "selected" : "" ?>>Ficção</option>
-                            <option value="Terror"<?= $movie->category === "Terror" ?  "selected" : "" ?>>Terror</option>
-                            <option value="Suspense"<?= $movie->category === "Suspense" ?  "selected" : "" ?>>Suspense</option>
-                            <option value="Romance"<?= $movie->category === "Romance" ?  "selected" : "" ?>>Romance</option>
+                            <option value="Comédia" <?= $movie->category === "Comédia" ?  "selected" : "" ?>>Comédia</option>
+                            <option value="Ficção" <?= $movie->category === "Ficção" ?  "selected" : "" ?>>Ficção</option>
+                            <option value="Terror" <?= $movie->category === "Terror" ?  "selected" : "" ?>>Terror</option>
+                            <option value="Suspense" <?= $movie->category === "Suspense" ?  "selected" : "" ?>>Suspense</option>
+                            <option value="Romance" <?= $movie->category === "Romance" ?  "selected" : "" ?>>Romance</option>
                         </select>
                     </div>
                     <div class="form-group">

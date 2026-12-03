@@ -144,7 +144,8 @@ class MovieDAO implements MovieDAOInterface
 
         $this->message->setMessage("Filme adicionado com sucesso!", "success", "index.php");
     }
-    public function update($movie) {
+    public function update($movie)
+    {
 
         $stmt = $this->conn->prepare("UPDATE movies SET title = :title, description = :description, image = :image, trailer = :trailer, category = :category, length = :length WHERE id = :id");
 
@@ -158,8 +159,7 @@ class MovieDAO implements MovieDAOInterface
 
         $stmt->execute();
 
-         $this->message->setMessage("Filme atualizado com sucesso", "success", "dashboard.php");
-
+        $this->message->setMessage("Filme atualizado com sucesso", "success", "dashboard.php");
     }
     public function destroy($id)
     {

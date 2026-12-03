@@ -70,54 +70,54 @@ if (!empty($userData)) {
             <p><?= $movie->description ?></p>
         </div>
         <div class="col-md-4">
-                <div class="movie-image-container" style="background-image: url('<?= $BASE_URL ?>img/movies/<?= htmlspecialchars($movie->image, ENT_QUOTES, "UTF-8") ?>');"></div>
+            <div class="movie-image-container" style="background-image: url('<?= $BASE_URL ?>img/movies/<?= htmlspecialchars($movie->image, ENT_QUOTES, "UTF-8") ?>');"></div>
         </div>
         <div class="offset-md-1 col-md-10" id="reviews-container">
             <h3 id="review-title">Avaliações:</h3>
             <!-- Verifica se habilita review para usuario -->
-             <?php if (!empty($userData) && !$userOwnsMovie && !$alreadyReviewed): ?>
-             <div class="col-md-12" id="review-form-container">
-                <h4>Envie sua avaliação:</h4>
-                <p class="page-description">Preencha o formulário com a nota e comentário sobre o filme</p>
-                <form action="<?= $BASE_URL ?>review_process.php" id="review-form" method="POST">
-                    <input type="hidden" name="type" value="create">
-                    <input type="hidden" name="movies_id" value="<?= $movie->id ?>">
-                    <div class="form-group">
-                        <label for="rating">Nota do filme</label>
-                        <select name="rating" id="rating" class="form-control">
-                            <option value="">Selecione</option>
-                            <option value="10">Nota 10</option>
-                            <option value="9">Nota 9</option>
-                            <option value="8">Nota 8</option>
-                            <option value="7">Nota 7</option>
-                            <option value="6">Nota 6</option>
-                            <option value="5">Nota 5</option>
-                            <option value="4">Nota 4</option>
-                            <option value="3">Nota 3</option>
-                            <option value="2">Nota 2</option>
-                            <option value="1">Nota 1</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="review">Seu comentário:</label>
-                        <textarea class="form-control" name="review" id="review" rows="3" placeholder="Escreva o que achou do filme"></textarea>
-                    </div>
-                    <input type="submit" class="btn card-btn" value="Enviar comentário">
-                </form>
-            </div>
+            <?php if (!empty($userData) && !$userOwnsMovie && !$alreadyReviewed): ?>
+                <div class="col-md-12" id="review-form-container">
+                    <h4>Envie sua avaliação:</h4>
+                    <p class="page-description">Preencha o formulário com a nota e comentário sobre o filme</p>
+                    <form action="<?= $BASE_URL ?>review_process.php" id="review-form" method="POST">
+                        <input type="hidden" name="type" value="create">
+                        <input type="hidden" name="movies_id" value="<?= $movie->id ?>">
+                        <div class="form-group">
+                            <label for="rating">Nota do filme</label>
+                            <select name="rating" id="rating" class="form-control">
+                                <option value="">Selecione</option>
+                                <option value="10">Nota 10</option>
+                                <option value="9">Nota 9</option>
+                                <option value="8">Nota 8</option>
+                                <option value="7">Nota 7</option>
+                                <option value="6">Nota 6</option>
+                                <option value="5">Nota 5</option>
+                                <option value="4">Nota 4</option>
+                                <option value="3">Nota 3</option>
+                                <option value="2">Nota 2</option>
+                                <option value="1">Nota 1</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="review">Seu comentário:</label>
+                            <textarea class="form-control" name="review" id="review" rows="3" placeholder="Escreva o que achou do filme"></textarea>
+                        </div>
+                        <input type="submit" class="btn card-btn" value="Enviar comentário">
+                    </form>
+                </div>
             <?php endif; ?>
-             
-             <!-- Comentarios -->
-                <?php foreach ($movieReviews as $review): ?>
-                    <?php require("templates/user_review.php"); ?>
-                <?php endforeach; ?>
-                <?php if(count($movieReviews) === 0): ?>
-                    <p class="empty-list">Ainda não há avaliações para este filme</p>
-                <?php endif; ?>
-            </div>
 
+            <!-- Comentarios -->
+            <?php foreach ($movieReviews as $review): ?>
+                <?php require("templates/user_review.php"); ?>
+            <?php endforeach; ?>
+            <?php if (count($movieReviews) === 0): ?>
+                <p class="empty-list">Ainda não há avaliações para este filme</p>
+            <?php endif; ?>
         </div>
+
     </div>
+</div>
 </div>
 
 <?php

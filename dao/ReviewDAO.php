@@ -90,7 +90,8 @@ class ReviewDAO implements reviewDAOInterface
 
         return $stmt->fetch(PDO::FETCH_ASSOC) !== false;
     }
-    public function getRatings($id) {
+    public function getRatings($id)
+    {
 
         $stmt = $this->conn->prepare("SELECT * FROM reviews WHERE movies_id = :movies_id");
 
@@ -98,24 +99,22 @@ class ReviewDAO implements reviewDAOInterface
 
         $stmt->execute();
 
-        if($stmt->rowCount() > 0) {
+        if ($stmt->rowCount() > 0) {
 
             $rating = 0;
 
             $reviews = $stmt->fetchAll();
 
-            foreach($reviews as $review) {
+            foreach ($reviews as $review) {
                 $rating += $review["rating"];
             }
 
             $rating = $rating / count($reviews);
             $rating = number_format((float) $rating, 1, ".", "");
-
         } else {
             $rating = "Não avaliado";
         }
 
         return $rating;
-
     }
 }
