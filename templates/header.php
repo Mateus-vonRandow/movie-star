@@ -46,7 +46,7 @@ $userData = $userDao->verifyToken(false);
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
                 <i class="fas fa-bars"></i>
             </button>
-            <form action="" id="search-form" class="my-2 my-lg-0">
+            <form action="<?= $BASE_URL ?>search.php" method="GET" id="search-form" class="my-2 my-lg-0">
                 <input type="search" name="query" id="search" class="form-control" placeholder="Buscar Filmes" aria-label="Buscar filmes">
                 <button type="submit" aria-label="Buscar">
                     <i class="fas fa-search" aria-hidden="true"></i>
