@@ -221,7 +221,7 @@ class UserDAO implements UserDAOInterface
         $_SESSION["token"] = "";
 
         // Redirecionar e mostrar mensagem
-        $this->message->setMessage("Fez o logout com suecesso!", "sucess", "index.php");
+        $this->message->setMessage("Fez o logout com sucesso!", "success", "index.php");
     }
     public function changepassword(User $user)
     {

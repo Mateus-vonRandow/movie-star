@@ -12,8 +12,6 @@ $userDao = new UserDAO($conn, $BASE_URL);
 
 $type = filter_input(INPUT_POST, "type");
 
-$userDao = new UserDAO($conn, $BASE_URL);
-
 // Verifica o tipo de formulario
 
 if ($type === "register") {
